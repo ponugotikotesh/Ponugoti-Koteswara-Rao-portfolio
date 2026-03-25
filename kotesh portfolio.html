@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ponugoti Koteswara Rao | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#07090f;--surface:#0e1220;--card:#131929;--border:#1e2d4a;--blue:#2563eb;--sky:#38bdf8;--accent:#0ea5e9;--cyan:#06b6d4;--white:#f0f6ff;--muted:#7a90b0;--green:#22d3a5;--yellow:#fbbf24;--red:#f87171;--orange:#fb923c;--radius:14px;--mono:'Space Mono',monospace;--sans:'Sora',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:4px}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.025}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;background:rgba(7,9,15,.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 40px rgba(37,99,235,.15)}
+.nav-logo{font-family:var(--mono);font-size:15px;color:var(--sky);text-decoration:none;letter-spacing:1px}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{font-size:13px;font-weight:600;letter-spacing:.5px;color:var(--muted);text-decoration:none;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--sky)}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:120px 60px 80px}
+.hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(37,99,235,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.06) 1px,transparent 1px);background-size:60px 60px}
+.hero-glow{position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at center,rgba(56,189,248,.12) 0%,transparent 70%);z-index:0;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:860px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.3);border-radius:50px;padding:6px 18px;font-family:var(--mono);font-size:12px;color:var(--sky);margin-bottom:28px;animation:fadeUp .6s ease both}
+.hero-badge span{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.hero-name{font-size:clamp(42px,7vw,78px);font-weight:800;letter-spacing:-2px;line-height:1.05;background:linear-gradient(135deg,#f0f6ff 30%,var(--sky) 70%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:fadeUp .7s .1s ease both}
+.hero-role{margin-top:16px;font-size:18px;font-weight:300;color:var(--muted);animation:fadeUp .7s .2s ease both}
+.hero-role strong{color:var(--sky);font-weight:600}
+.hero-desc{margin-top:24px;font-size:16px;color:var(--muted);max-width:620px;margin-inline:auto;animation:fadeUp .7s .3s ease both}
+.hero-cta{margin-top:40px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp .7s .4s ease both}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 0 24px rgba(37,99,235,.4)}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow:0 0 40px rgba(37,99,235,.6)}
+.btn-outline{background:transparent;color:var(--sky);border:1.5px solid rgba(56,189,248,.35)}
+.btn-outline:hover{border-color:var(--sky);background:rgba(56,189,248,.06);transform:translateY(-2px)}
+.hero-tags{margin-top:52px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:fadeUp .7s .5s ease both}
+.tag{font-family:var(--mono);font-size:11px;background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.2);color:var(--accent);padding:5px 14px;border-radius:50px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+section{padding:100px 60px;position:relative}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-family:var(--mono);font-size:12px;color:var(--sky);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;color:var(--white);margin-bottom:56px}
+.section-title span{color:var(--sky)}
+#about{background:var(--surface)}
+.about-flex{display:flex;gap:60px;align-items:flex-start;flex-wrap:wrap}
+.about-text{flex:1;min-width:280px}
+.about-text p{color:var(--muted);margin-bottom:16px;font-size:15.5px}
+.about-text p strong{color:var(--white)}
+.about-stats{display:flex;flex-direction:column;gap:16px;min-width:220px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;display:flex;align-items:center;gap:14px;transition:border-color .2s,transform .2s}
+.stat-card:hover{border-color:var(--blue);transform:translateX(4px)}
+.stat-icon{font-size:22px}
+.stat-num{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--sky)}
+.stat-lbl{font-size:12px;color:var(--muted);margin-top:2px}
+#skills{background:var(--bg)}
+.skills-grid{display:flex;flex-wrap:wrap;gap:16px}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;flex:1;min-width:260px;transition:border-color .25s,box-shadow .25s}
+.skill-group:hover{border-color:var(--blue);box-shadow:0 0 28px rgba(37,99,235,.12)}
+.skill-group-title{font-family:var(--mono);font-size:12px;color:var(--sky);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.skill-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;font-weight:600;padding:5px 13px;border-radius:50px;background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.25);color:var(--sky);transition:all .2s;cursor:default}
+.chip:hover{background:rgba(37,99,235,.22);transform:scale(1.05)}
+.chip.green{background:rgba(34,211,165,.08);border-color:rgba(34,211,165,.25);color:var(--green)}
+.chip.green:hover{background:rgba(34,211,165,.18)}
+.chip.yellow{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.25);color:var(--yellow)}
+.chip.yellow:hover{background:rgba(251,191,36,.18)}
+#experience{background:var(--surface)}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 36px;display:flex;gap:28px;flex-wrap:wrap}
+.exp-left{min-width:160px}
+.exp-company{font-size:18px;font-weight:700;color:var(--sky)}
+.exp-period{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px}
+.exp-loc{font-size:12px;color:var(--muted);margin-top:4px}
+.exp-right{flex:1;min-width:260px}
+.exp-role{font-size:16px;font-weight:600;color:var(--white);margin-bottom:14px}
+.exp-right ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.exp-right li{display:flex;gap:10px;font-size:14.5px;color:var(--muted)}
+.exp-right li::before{content:'✦';color:var(--green);font-size:10px;margin-top:4px;flex-shrink:0}
+#certs{background:var(--bg)}
+.certs-grid{display:flex;flex-wrap:wrap;gap:16px}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;flex:1;min-width:220px;display:flex;align-items:center;gap:14px;transition:border-color .2s,transform .2s}
+.cert-card:hover{border-color:var(--yellow);transform:translateY(-3px)}
+.cert-badge{width:42px;height:42px;border-radius:10px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cert-name{font-size:14px;font-weight:600;color:var(--white)}
+.cert-by{font-size:12px;color:var(--muted);margin-top:3px}
+#contact{background:var(--surface);text-align:center}
+.contact-box{max-width:580px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:52px 48px}
+.contact-box p{color:var(--muted);margin-bottom:32px;font-size:15.5px}
+.contact-links{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.contact-item{display:flex;align-items:center;gap:14px;background:rgba(14,165,233,.06);border:1px solid rgba(14,165,233,.15);border-radius:10px;padding:14px 20px;text-decoration:none;color:var(--white);font-size:14px;font-weight:500;transition:all .2s}
+.contact-item:hover{background:rgba(14,165,233,.14);border-color:var(--sky)}
+.contact-item .ci{font-size:20px}.contact-item .cv{font-family:var(--mono);font-size:12px;color:var(--sky);margin-left:auto}
+footer{background:var(--bg);border-top:1px solid var(--border);text-align:center;padding:28px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){nav{padding:16px 24px}.nav-links{gap:18px}section{padding:72px 24px}#hero{padding:100px 24px 60px}.about-flex{flex-direction:column}}
+
+/* ═══════════ FULL-STACK APP OVERLAY ═══════════ */
+#app-overlay{position:fixed;inset:0;z-index:999;background:#060912;opacity:0;pointer-events:none;transition:opacity .45s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+#app-overlay.open{opacity:1;pointer-events:all}
+.app-bar{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;background:rgba(14,18,32,.96);border-bottom:1px solid var(--border);flex-shrink:0}
+.app-bar-brand{display:flex;align-items:center;gap:12px}
+.app-bar-logo{width:34px;height:34px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.app-bar-title{font-weight:700;font-size:15px;color:var(--white)}
+.app-bar-sub{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.app-bar-actions{display:flex;align-items:center;gap:10px}
+.tech-pill{font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:50px;border:1px solid}
+.tp-py{background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.25);color:var(--sky)}
+.tp-sql{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.25);color:var(--yellow)}
+.tp-node{background:rgba(34,211,165,.08);border-color:rgba(34,211,165,.25);color:var(--green)}
+.tp-react{background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.35);color:#93c5fd}
+.tp-js{background:rgba(251,146,60,.08);border-color:rgba(251,146,60,.25);color:var(--orange)}
+.app-close{width:34px;height:34px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);border-radius:8px;color:var(--red);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.app-close:hover{background:rgba(248,113,113,.25);transform:scale(1.05)}
+.app-body{display:flex;flex:1;overflow:hidden}
+.app-sidebar{width:214px;flex-shrink:0;background:rgba(14,18,32,.9);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;overflow-y:auto}
+.sidebar-section{padding:0 14px;margin-bottom:22px}
+.sidebar-label{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;padding:0 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .18s;margin-bottom:2px;border:1px solid transparent}
+.nav-item:hover{background:rgba(37,99,235,.08);color:var(--white)}
+.nav-item.active{background:rgba(37,99,235,.14);color:var(--sky);border-color:rgba(37,99,235,.25)}
+.nav-item .ni{font-size:16px;width:22px;text-align:center}
+.sidebar-footer{margin-top:auto;padding:14px}
+.db-status{background:rgba(34,211,165,.06);border:1px solid rgba(34,211,165,.2);border-radius:10px;padding:12px 14px}
+.db-status-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--green);font-family:var(--mono)}
+.db-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+.db-info{font-size:10px;color:var(--muted);margin-top:4px}
+.app-main{flex:1;overflow-y:auto;padding:28px 32px;background:var(--bg)}
+.view{display:none}.view.active{display:block}
+/* KPI */
+.dash-kpi{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.kpi{flex:1;min-width:150px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.kpi:hover{transform:translateY(-3px);border-color:var(--blue)}
+.kpi::after{content:'';position:absolute;top:-30px;right:-30px;width:90px;height:90px;border-radius:50%;opacity:.06}
+.kpi.blue::after{background:var(--blue)}.kpi.green::after{background:var(--green)}.kpi.yellow::after{background:var(--yellow)}.kpi.red::after{background:var(--red)}
+.kpi-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.kpi-val{font-family:var(--mono);font-size:32px;font-weight:700;line-height:1}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:6px}
+.up{color:var(--green)}.down{color:var(--red)}
+.kpi.blue .kpi-val{color:var(--sky)}.kpi.green .kpi-val{color:var(--green)}.kpi.yellow .kpi-val{color:var(--yellow)}.kpi.red .kpi-val{color:var(--red)}
+.dash-row{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.dash-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;flex:1;min-width:260px}
+.dp-title{font-size:13px;font-weight:700;color:var(--white);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:120px}
+.bar-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.bar{width:100%;border-radius:6px 6px 0 0;transition:opacity .2s;position:relative;min-height:6px}
+.bar:hover{opacity:.75}
+.bar-lbl{font-size:10px;color:var(--muted);font-family:var(--mono);text-align:center}
+.bar-val{font-size:9px;color:var(--muted);font-family:var(--mono);position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.activity-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(30,45,74,.5)}
+.activity-item:last-child{border-bottom:none}
+.act-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.act-text{font-size:13px;color:var(--muted)}.act-text strong{color:var(--white)}
+.act-time{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px}
+.donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.donut-legend{display:flex;flex-direction:column;gap:8px}
+.leg-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+/* inventory table */
+.inv-toolbar{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.search-box{display:flex;align-items:center;gap:8px;flex:1;min-width:200px;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:9px 14px}
+.search-box input{background:none;border:none;outline:none;color:var(--white);font-family:var(--sans);font-size:13px;flex:1}
+.search-box input::placeholder{color:var(--muted)}
+.filter-btn{padding:9px 16px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{background:rgba(37,99,235,.12);border-color:var(--blue);color:var(--sky)}
+.add-btn{padding:9px 18px;background:var(--blue);border:none;border-radius:9px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.add-btn:hover{background:#1d4ed8;transform:translateY(-1px)}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{text-align:left;padding:10px 14px;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);background:var(--card)}
+.data-table td{padding:13px 14px;border-bottom:1px solid rgba(30,45,74,.4);color:var(--muted);vertical-align:middle}
+.data-table tr:hover td{background:rgba(37,99,235,.04);color:var(--white)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:600}
+.badge-ok{background:rgba(34,211,165,.1);color:var(--green);border:1px solid rgba(34,211,165,.2)}
+.badge-low{background:rgba(251,191,36,.1);color:var(--yellow);border:1px solid rgba(251,191,36,.2)}
+.badge-critical{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2)}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.row-actions{display:flex;gap:6px}
+.row-btn{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid;transition:all .15s}
+.rb-edit{background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.25);color:#93c5fd}.rb-edit:hover{background:rgba(37,99,235,.2)}
+.rb-del{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.2);color:var(--red)}.rb-del:hover{background:rgba(248,113,113,.2)}
+.med-name{font-weight:600;color:var(--white)}
+.stock-bar-wrap{display:flex;align-items:center;gap:10px}
+.mini-bar{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.mini-bar-fill{height:100%;border-radius:3px;transition:width .5s}
+/* sql */
+.sql-layout{display:flex;gap:20px;flex-wrap:wrap}
+.sql-editor-wrap{flex:2;min-width:300px}
+.sql-schema{flex:1;min-width:220px}
+.sql-editor{background:#04060d;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.sql-editor-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--border);background:rgba(14,18,32,.8)}
+.sql-editor-title{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.run-btn{padding:6px 16px;background:var(--green);border:none;border-radius:7px;color:#060912;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.run-btn:hover{background:#1af7c4}
+.sql-textarea{width:100%;min-height:180px;padding:18px;background:transparent;border:none;outline:none;resize:vertical;font-family:var(--mono);font-size:12.5px;color:#9ab;line-height:1.9}
+.sql-result{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.sql-result-header{padding:10px 16px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.sql-result-header .ok{color:var(--green)}
+.result-table{width:100%;border-collapse:collapse;font-size:12px}
+.result-table th{padding:8px 14px;text-align:left;font-family:var(--mono);font-size:10px;color:var(--muted);border-bottom:1px solid var(--border);background:rgba(14,18,32,.5)}
+.result-table td{padding:9px 14px;border-bottom:1px solid rgba(30,45,74,.3);color:var(--muted)}
+.result-table tr:last-child td{border-bottom:none}
+.schema-table{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.schema-header{padding:14px 18px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--sky)}
+.schema-row{display:flex;align-items:center;gap:10px;padding:9px 18px;border-bottom:1px solid rgba(30,45,74,.3);font-family:var(--mono);font-size:11px}
+.schema-row:last-child{border-bottom:none}
+.sc-field{color:var(--white);flex:1}.sc-type{color:var(--yellow);font-size:10px}.sc-constraint{color:var(--green);font-size:10px}
+.query-presets{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.preset-btn{padding:9px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:11px;color:var(--muted);cursor:pointer;text-align:left;transition:all .2s}
+.preset-btn:hover{border-color:var(--sky);color:var(--sky);background:rgba(56,189,248,.06)}
+/* api */
+.api-layout{display:flex;gap:20px;flex-wrap:wrap}
+.api-routes{flex:1;min-width:220px}
+.api-response{flex:2;min-width:280px}
+.route-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:10px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+.route-item:hover,.route-item.active{border-color:var(--blue);background:rgba(37,99,235,.06)}
+.method{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 9px;border-radius:5px;width:48px;text-align:center}
+.m-get{background:rgba(34,211,165,.12);color:var(--green)}.m-post{background:rgba(37,99,235,.12);color:#93c5fd}
+.m-put{background:rgba(251,191,36,.12);color:var(--yellow)}.m-delete{background:rgba(248,113,113,.12);color:var(--red)}
+.route-path{font-family:var(--mono);font-size:12px;color:var(--white)}
+.route-desc{font-size:11px;color:var(--muted);margin-top:2px}
+.api-console{background:#04060d;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.api-console-header{padding:12px 18px;border-bottom:1px solid var(--border);background:rgba(14,18,32,.8);display:flex;align-items:center;justify-content:space-between}
+.api-console-title{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.send-btn{padding:6px 16px;background:var(--blue);border:none;border-radius:7px;color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.send-btn:hover{background:#1d4ed8}
+.api-output{padding:18px;font-family:var(--mono);font-size:12px;line-height:1.9;color:#9ab;min-height:260px}
+.api-output .k{color:#7dd3fc}.api-output .v{color:#fcd34d}.api-output .s{color:#86efac}.api-output .n{color:#f9a8d4}
+/* analytics */
+.analytics-grid{display:flex;gap:20px;flex-wrap:wrap}
+.analytics-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;flex:1;min-width:260px}
+.ac-title{font-size:13px;font-weight:700;color:var(--white);margin-bottom:18px}
+/* modal */
+.modal-bg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:32px;width:420px;max-width:calc(100vw - 32px);transform:scale(.95) translateY(10px);transition:transform .25s}
+.modal-bg.open .modal{transform:scale(1) translateY(0)}
+.modal h3{font-size:18px;font-weight:700;color:var(--white);margin-bottom:22px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group select{width:100%;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--white);font-family:var(--sans);font-size:14px;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--blue)}
+.form-group select option{background:var(--card)}
+.modal-actions{display:flex;gap:12px;margin-top:24px;justify-content:flex-end}
+.cancel-btn{padding:10px 20px;background:transparent;border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.save-btn{padding:10px 24px;background:var(--blue);border:none;border-radius:9px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.save-btn:hover{background:#1d4ed8}
+.toast{position:fixed;bottom:28px;right:28px;z-index:99999;background:var(--green);color:#060912;padding:12px 22px;border-radius:10px;font-weight:700;font-size:13px;transform:translateY(60px);opacity:0;transition:all .3s}
+.toast.show{transform:translateY(0);opacity:1}
+/* react panel */
+.react-demo{display:flex;gap:20px;flex-wrap:wrap}
+.react-code{flex:1.2;min-width:280px;background:#04060d;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.rc-header{padding:10px 16px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--sky);background:rgba(14,18,32,.8)}
+.rc-body{padding:18px;font-family:var(--mono);font-size:12px;line-height:1.9;color:#9ab}
+.react-live{flex:1;min-width:240px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.react-live h4{font-size:15px;font-weight:700;color:var(--white);margin-bottom:16px}
+.med-card-demo{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px;transition:border-color .2s}
+.med-card-demo:hover{border-color:var(--blue)}
+.mcd-name{font-weight:700;color:var(--white);margin-bottom:6px}
+.mcd-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mcd-stock{font-family:var(--mono);font-size:13px}
+.dispense-btn{padding:5px 14px;background:var(--blue);border:none;border-radius:7px;color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.dispense-btn:hover{background:#1d4ed8}
+.restock-btn{padding:5px 14px;background:rgba(34,211,165,.12);border:1px solid rgba(34,211,165,.25);border-radius:7px;color:var(--green);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.restock-btn:hover{background:rgba(34,211,165,.22)}
+.hook-info{background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.15);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:12px}
+.hook-info span{color:var(--sky)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">PKR.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> Open to Work · Available Immediately</div>
+    <h1 class="hero-name">Ponugoti<br/>Koteswara Rao</h1>
+    <p class="hero-role"><strong>Python Developer</strong> &nbsp;·&nbsp; Data Science Graduate &nbsp;·&nbsp; Full-Stack Enthusiast</p>
+    <p class="hero-desc">BCA (Data Science) graduate with hands-on experience in Python backend development, SQL, and Computer Vision. Passionate about building scalable, data-driven solutions.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="openApp()">🚀 View Projects →</button>
+      <a class="btn btn-outline" href="#contact">Get in Touch</a>
+    </div>
+    <div class="hero-tags">
+      <span class="tag">Python</span><span class="tag">NumPy · Pandas</span><span class="tag">SQL</span>
+      <span class="tag">Node.js</span><span class="tag">React.js</span><span class="tag">HTML · CSS · Flexbox</span>
+      <span class="tag">JavaScript</span><span class="tag">OpenCV · YOLO</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about"><div class="container">
+  <p class="section-label">01 — Who I Am</p>
+  <h2 class="section-title">About <span>Me</span></h2>
+  <div class="about-flex reveal">
+    <div class="about-text">
+      <p>I'm <strong>Ponugoti Koteswara Rao</strong>, a final-year BCA (Data Science) student at MSR Degree College, Kavali, graduating in 2026 with a CGPA of <strong>8.0</strong>.</p>
+      <p>I enjoy building solutions at the intersection of <strong>data and software</strong> — Python data pipelines, interactive web interfaces, and computer-vision systems. Completed an AI Internship at Teckybot, Visakhapatnam, shipping a real-time object detection project using YOLO and OpenCV.</p>
+      <p>Fluent in <strong>Python, SQL, JavaScript, HTML/CSS, and Node.js</strong>, actively learning React.js. Available for <strong>immediate relocation to Gurugram</strong>.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-icon">🎓</div><div><div class="stat-num">8.0</div><div class="stat-lbl">CGPA · BCA Data Science</div></div></div>
+      <div class="stat-card"><div class="stat-icon">💼</div><div><div class="stat-num">3</div><div class="stat-lbl">Real-World Projects</div></div></div>
+      <div class="stat-card"><div class="stat-icon">🏅</div><div><div class="stat-num">4</div><div class="stat-lbl">Certifications</div></div></div>
+      <div class="stat-card"><div class="stat-icon">📍</div><div><div class="stat-num">Ready</div><div class="stat-lbl">Relocate to Gurugram</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SKILLS -->
+<section id="skills"><div class="container">
+  <p class="section-label">02 — What I Know</p>
+  <h2 class="section-title">Technical <span>Skills</span></h2>
+  <div class="skills-grid reveal">
+    <div class="skill-group"><div class="skill-group-title">Python & Libraries</div><div class="skill-chips"><span class="chip">Python OOP</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">datetime</span><span class="chip">Lambda Functions</span></div></div>
+    <div class="skill-group"><div class="skill-group-title">Web Development</div><div class="skill-chips"><span class="chip green">HTML5</span><span class="chip green">CSS3</span><span class="chip green">Flexbox</span><span class="chip green">Bootstrap</span><span class="chip green">JavaScript</span><span class="chip green">Node.js</span><span class="chip green">React.js</span></div></div>
+    <div class="skill-group"><div class="skill-group-title">Database</div><div class="skill-chips"><span class="chip yellow">SQL</span><span class="chip yellow">MySQL</span><span class="chip yellow">Query Design</span><span class="chip yellow">Schema Design</span></div></div>
+    <div class="skill-group"><div class="skill-group-title">Computer Vision & NLP</div><div class="skill-chips"><span class="chip">OpenCV</span><span class="chip">YOLO (Ultralytics)</span><span class="chip">Object Detection</span><span class="chip">Sentiment Analysis</span><span class="chip">NLP</span></div></div>
+    <div class="skill-group"><div class="skill-group-title">Tools & Deployment</div><div class="skill-chips"><span class="chip green">Git</span><span class="chip green">GitHub</span><span class="chip green">Vercel</span><span class="chip green">Netlify</span><span class="chip green">VSCode</span><span class="chip green">Google Colab</span></div></div>
+  </div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<section id="experience"><div class="container">
+  <p class="section-label">03 — Work History</p>
+  <h2 class="section-title">Internship <span>Experience</span></h2>
+  <div class="exp-card reveal">
+    <div class="exp-left"><div class="exp-company">Teckybot</div><div class="exp-period">Jan 2025 – Apr 2025</div><div class="exp-loc">📍 Visakhapatnam, AP</div></div>
+    <div class="exp-right">
+      <div class="exp-role">AI Intern — Computer Vision & Object Detection</div>
+      <ul>
+        <li>Developed a real-time Object Detection system using Python, OpenCV, and YOLO for multi-object localization in images and video streams.</li>
+        <li>Applied NumPy for array operations and Pandas for structured data preprocessing, improving pipeline performance.</li>
+        <li>Collaborated with the team to evaluate model accuracy, reduce inference latency, and present outcomes to stakeholders.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- CERTS -->
+<section id="certs"><div class="container">
+  <p class="section-label">04 — Credentials</p>
+  <h2 class="section-title">Certifications</h2>
+  <div class="certs-grid reveal">
+    <div class="cert-card"><div class="cert-badge">🏅</div><div><div class="cert-name">Medical Inventory Optimization</div><div class="cert-by">360DIGITMG</div></div></div>
+    <div class="cert-card"><div class="cert-badge">🚦</div><div><div class="cert-name">Intelligent Traffic Management</div><div class="cert-by">ICTS Bangkok 2025</div></div></div>
+    <div class="cert-card"><div class="cert-badge">💻</div><div><div class="cert-name">Full Stack Web Development</div><div class="cert-by">BITS Pilani</div></div></div>
+    <div class="cert-card"><div class="cert-badge">🔧</div><div><div class="cert-name">Industry Oriented Project Bootcamp</div><div class="cert-by">Swecha</div></div></div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section id="contact"><div class="container">
+  <p class="section-label">05 — Let's Connect</p>
+  <h2 class="section-title" style="text-align:center">Get in <span>Touch</span></h2>
+  <div class="contact-box reveal">
+    <p>Actively seeking an entry-level Python Developer role. Available for immediate interviews and relocation to Gurugram.</p>
+    <div class="contact-links">
+      <a class="contact-item" href="tel:+919110491746"><span class="ci">📱</span><span>+91 9110491746</span><span class="cv">Call</span></a>
+      <a class="contact-item" href="mailto:ponugotikotesh85@gmail.com"><span class="ci">✉️</span><span>ponugotikotesh85@gmail.com</span><span class="cv">Email</span></a>
+      <a class="contact-item" href="https://linkedin.com/in/ponugoti-koteswara-rao" target="_blank"><span class="ci">🔗</span><span>linkedin.com/in/ponugoti-koteswara-rao</span><span class="cv">LinkedIn</span></a>
+      <a class="contact-item" href="https://github.com/ponugotikotesh" target="_blank"><span class="ci">🐙</span><span>github.com/ponugotikotesh</span><span class="cv">GitHub</span></a>
+    </div>
+  </div>
+</div></section>
+<footer>Designed &amp; Built by Ponugoti Koteswara Rao &nbsp;·&nbsp; Nellore, Andhra Pradesh &nbsp;·&nbsp; 2025</footer>
+
+<!-- ══════ FULL-STACK APP OVERLAY ══════ -->
+<div id="app-overlay">
+  <div class="app-bar">
+    <div class="app-bar-brand">
+      <div class="app-bar-logo">💊</div>
+      <div><div class="app-bar-title">MediTrack Pro</div><div class="app-bar-sub">Full-Stack Medical Inventory System</div></div>
+    </div>
+    <div class="app-bar-actions">
+      <span class="tech-pill tp-py">Python</span><span class="tech-pill tp-sql">SQL</span>
+      <span class="tech-pill tp-node">Node.js</span><span class="tech-pill tp-react">React.js</span>
+      <span class="tech-pill tp-js">JavaScript</span>
+      <button class="app-close" onclick="closeApp()">✕</button>
+    </div>
+  </div>
+  <div class="app-body">
+    <div class="app-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <div class="nav-item active" onclick="switchView('dashboard',this)"><span class="ni">📊</span> Dashboard</div>
+        <div class="nav-item" onclick="switchView('inventory',this)"><span class="ni">📦</span> Inventory</div>
+        <div class="nav-item" onclick="switchView('analytics',this)"><span class="ni">📈</span> Analytics</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Developer</div>
+        <div class="nav-item" onclick="switchView('sql',this)"><span class="ni">🗄️</span> SQL Console</div>
+        <div class="nav-item" onclick="switchView('api',this)"><span class="ni">⚡</span> API Explorer</div>
+        <div class="nav-item" onclick="switchView('react',this)"><span class="ni">⚛️</span> React Demo</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="db-status">
+          <div class="db-status-row"><div class="db-dot"></div> MySQL Connected</div>
+          <div class="db-info" id="db-count">inventory_db · 12 rows</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-main">
+
+      <!-- DASHBOARD -->
+      <div class="view active" id="view-dashboard">
+        <div style="margin-bottom:22px"><div style="font-size:22px;font-weight:800;color:var(--white)">Good morning, Koteswara 👋</div><div style="color:var(--muted);font-size:13px;margin-top:4px">Live inventory overview — powered by Python + SQL + Node.js</div></div>
+        <div class="dash-kpi">
+          <div class="kpi blue"><div class="kpi-label">Total Medicines</div><div class="kpi-val" id="kpi-total">12</div><div class="kpi-sub"><span class="up">↑ 3</span> added this week</div></div>
+          <div class="kpi green"><div class="kpi-label">In Stock</div><div class="kpi-val" id="kpi-ok">0</div><div class="kpi-sub"><span class="up">↑ 2%</span> vs last week</div></div>
+          <div class="kpi yellow"><div class="kpi-label">Low Stock</div><div class="kpi-val" id="kpi-low">0</div><div class="kpi-sub"><span class="down">Needs reorder</span></div></div>
+          <div class="kpi red"><div class="kpi-label">Critical / Out</div><div class="kpi-val" id="kpi-crit">0</div><div class="kpi-sub"><span class="down">Urgent attention</span></div></div>
+        </div>
+        <div class="dash-row">
+          <div class="dash-panel" style="flex:2"><div class="dp-title"><span>📊</span> Stock by Category</div><div class="bar-chart" id="bar-chart"></div></div>
+          <div class="dash-panel" style="flex:1.2">
+            <div class="dp-title"><span>🍩</span> Status Distribution</div>
+            <div class="donut-wrap">
+              <svg width="86" height="86" viewBox="0 0 86 86">
+                <circle cx="43" cy="43" r="33" fill="none" stroke="#1e2d4a" stroke-width="13"/>
+                <circle cx="43" cy="43" r="33" fill="none" stroke="#22d3a5" stroke-width="13" stroke-dasharray="130 77" stroke-dashoffset="0" transform="rotate(-90 43 43)"/>
+                <circle cx="43" cy="43" r="33" fill="none" stroke="#fbbf24" stroke-width="13" stroke-dasharray="50 157" stroke-dashoffset="-130" transform="rotate(-90 43 43)"/>
+                <circle cx="43" cy="43" r="33" fill="none" stroke="#f87171" stroke-width="13" stroke-dasharray="27 180" stroke-dashoffset="-180" transform="rotate(-90 43 43)"/>
+                <text x="43" y="47" text-anchor="middle" fill="#f0f6ff" font-family="Space Mono" font-size="10" font-weight="700" id="donut-count">12</text>
+              </svg>
+              <div class="donut-legend">
+                <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div> In Stock</div>
+                <div class="leg-item"><div class="leg-dot" style="background:var(--yellow)"></div> Low Stock</div>
+                <div class="leg-item"><div class="leg-dot" style="background:var(--red)"></div> Critical</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-row">
+          <div class="dash-panel"><div class="dp-title"><span>🔔</span> Recent Activity</div><div id="activity-feed"></div></div>
+          <div class="dash-panel"><div class="dp-title"><span>⚠️</span> Critical Alerts</div><div id="alerts-feed"></div></div>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="view" id="view-inventory">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+          <div><div style="font-size:20px;font-weight:800;color:var(--white)">Medicine Inventory</div><div style="color:var(--muted);font-size:12px;margin-top:2px">Add, update, and manage stock — changes reflect on Dashboard in real time</div></div>
+          <button class="add-btn" onclick="openModal()">+ Add Medicine</button>
+        </div>
+        <div class="inv-toolbar">
+          <div class="search-box">🔍<input type="text" id="search-input" placeholder="Search by name, category or supplier..." oninput="renderInventory()"/></div>
+          <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+          <button class="filter-btn" onclick="setFilter('ok',this)">✅ In Stock</button>
+          <button class="filter-btn" onclick="setFilter('low',this)">⚠️ Low</button>
+          <button class="filter-btn" onclick="setFilter('critical',this)">🔴 Critical</button>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+          <table class="data-table"><thead><tr><th>Medicine</th><th>Category</th><th>Stock</th><th>Status</th><th>Supplier</th><th>Expiry</th><th>Actions</th></tr></thead>
+          <tbody id="inv-tbody"></tbody></table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 4px">
+          <div style="font-size:12px;color:var(--muted)" id="table-count"></div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--muted)">Node.js REST API + MySQL</div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="view" id="view-analytics">
+        <div style="margin-bottom:22px"><div style="font-size:20px;font-weight:800;color:var(--white)">Analytics &amp; Insights</div><div style="color:var(--muted);font-size:13px;margin-top:4px">Powered by NumPy · Pandas · datetime · Lambda</div></div>
+        <div class="analytics-grid">
+          <div class="analytics-card" style="flex:2">
+            <div class="ac-title">📦 Monthly Restocking Trend</div>
+            <svg viewBox="0 0 400 100" style="width:100%;height:100px;overflow:visible">
+              <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity=".4"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+              <polyline points="0,80 50,65 100,70 150,45 200,50 250,30 300,38 350,20 400,25" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="0,80 50,65 100,70 150,45 200,50 250,30 300,38 350,20 400,25 400,100 0,100" fill="url(#lg1)"/>
+              <circle cx="350" cy="20" r="4" fill="#38bdf8"/><circle cx="250" cy="30" r="4" fill="#38bdf8"/>
+            </svg>
+            <div style="display:flex;justify-content:space-between;margin-top:8px">
+              <span style="font-family:var(--mono);font-size:10px;color:var(--muted)">Aug</span><span style="font-family:var(--mono);font-size:10px;color:var(--muted)">Sep</span>
+              <span style="font-family:var(--mono);font-size:10px;color:var(--muted)">Oct</span><span style="font-family:var(--mono);font-size:10px;color:var(--muted)">Nov</span>
+              <span style="font-family:var(--mono);font-size:10px;color:var(--muted)">Dec</span><span style="font-family:var(--mono);font-size:10px;color:var(--muted)">Jan</span>
+              <span style="font-family:var(--mono);font-size:10px;color:var(--muted)">Feb</span><span style="font-family:var(--mono);font-size:10px;color:var(--muted)">Mar</span>
+              <span style="font-family:var(--mono);font-size:10px;color:var(--sky);font-weight:700">Now</span>
+            </div>
+          </div>
+          <div class="analytics-card">
+            <div class="ac-title">🐍 NumPy Stats (Live)</div>
+            <div style="display:flex;flex-direction:column;gap:12px" id="numpy-stats"></div>
+          </div>
+        </div>
+        <div class="analytics-grid" style="margin-top:20px">
+          <div class="analytics-card">
+            <div class="ac-title">🗓️ datetime Patterns</div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(37,99,235,.06);border-radius:8px;border:1px solid var(--border)"><span style="color:var(--muted)">Records this month</span><span style="font-family:var(--mono);color:var(--sky)">dt.month == now()</span></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(34,211,165,.04);border-radius:8px;border:1px solid rgba(34,211,165,.15)"><span style="color:var(--muted)">Expiring in 30 days</span><span style="font-family:var(--mono);color:var(--green)">timedelta(30)</span></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(248,113,113,.04);border-radius:8px;border:1px solid rgba(248,113,113,.15)"><span style="color:var(--muted)">Overdue restocks</span><span style="font-family:var(--mono);color:var(--red)">date &lt; today</span></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(251,191,36,.04);border-radius:8px;border:1px solid rgba(251,191,36,.15)"><span style="color:var(--muted)">Lambda: low-stock flag</span><span style="font-family:var(--mono);color:var(--yellow)">lambda x: x &lt; 50</span></div>
+            </div>
+          </div>
+          <div class="analytics-card" style="flex:1.5">
+            <div class="ac-title">📊 Pandas groupby (Live)</div>
+            <div style="font-family:var(--mono);font-size:11px;overflow-x:auto" id="pandas-table"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SQL -->
+      <div class="view" id="view-sql">
+        <div style="margin-bottom:20px"><div style="font-size:20px;font-weight:800;color:var(--white)">SQL Console</div><div style="color:var(--muted);font-size:13px;margin-top:4px">Run queries against inventory_db — results update live from the data store</div></div>
+        <div class="sql-layout">
+          <div class="sql-editor-wrap">
+            <div class="sql-editor">
+              <div class="sql-editor-header"><span class="sql-editor-title">📝 inventory_db &gt; query.sql</span><button class="run-btn" onclick="runSQL()">▶ Run Query</button></div>
+              <textarea class="sql-textarea" id="sql-input">SELECT name, category, stock, supplier
+FROM   inventory
+WHERE  stock &lt; 50
+ORDER  BY stock ASC;</textarea>
+            </div>
+            <div class="sql-result">
+              <div class="sql-result-header"><span class="ok">✓</span> <span id="sql-rows">Ready</span> · 0.003s</div>
+              <div style="overflow-x:auto"><table class="result-table" id="sql-result-table"></table></div>
+            </div>
+          </div>
+          <div class="sql-schema">
+            <div class="schema-table">
+              <div class="schema-header">📋 TABLE: inventory</div>
+              <div class="schema-row"><span class="sc-field">id</span><span class="sc-type">INT</span><span class="sc-constraint">PK AUTO</span></div>
+              <div class="schema-row"><span class="sc-field">name</span><span class="sc-type">VARCHAR(100)</span><span class="sc-constraint">NOT NULL</span></div>
+              <div class="schema-row"><span class="sc-field">category</span><span class="sc-type">VARCHAR(50)</span></div>
+              <div class="schema-row"><span class="sc-field">stock</span><span class="sc-type">INT</span><span class="sc-constraint">DEFAULT 0</span></div>
+              <div class="schema-row"><span class="sc-field">supplier</span><span class="sc-type">VARCHAR(100)</span></div>
+              <div class="schema-row"><span class="sc-field">expiry</span><span class="sc-type">DATE</span></div>
+              <div class="schema-row"><span class="sc-field">updated_at</span><span class="sc-type">DATETIME</span><span class="sc-constraint">NOW()</span></div>
+            </div>
+            <div class="query-presets">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">Quick Queries</div>
+              <button class="preset-btn" onclick="loadQuery('low')">⚠️ Low stock items</button>
+              <button class="preset-btn" onclick="loadQuery('category')">📊 Group by category</button>
+              <button class="preset-btn" onclick="loadQuery('expiry')">📅 Expiring soon</button>
+              <button class="preset-btn" onclick="loadQuery('all')">📋 All medicines</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API EXPLORER -->
+      <div class="view" id="view-api">
+        <div style="margin-bottom:20px"><div style="font-size:20px;font-weight:800;color:var(--white)">Node.js REST API Explorer</div><div style="color:var(--muted);font-size:13px;margin-top:4px">Express.js · localhost:3000/api · Click a route then Send Request</div></div>
+        <div class="api-layout">
+          <div class="api-routes">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px">Endpoints</div>
+            <div class="route-item active" onclick="loadRoute('getAll',this)"><span class="method m-get">GET</span><div><div class="route-path">/api/inventory</div><div class="route-desc">All medicines</div></div></div>
+            <div class="route-item" onclick="loadRoute('getOne',this)"><span class="method m-get">GET</span><div><div class="route-path">/api/inventory/:id</div><div class="route-desc">Single record</div></div></div>
+            <div class="route-item" onclick="loadRoute('post',this)"><span class="method m-post">POST</span><div><div class="route-path">/api/inventory</div><div class="route-desc">Add medicine</div></div></div>
+            <div class="route-item" onclick="loadRoute('put',this)"><span class="method m-put">PUT</span><div><div class="route-path">/api/inventory/:id</div><div class="route-desc">Update stock</div></div></div>
+            <div class="route-item" onclick="loadRoute('delete',this)"><span class="method m-delete">DELETE</span><div><div class="route-path">/api/inventory/:id</div><div class="route-desc">Remove medicine</div></div></div>
+            <div class="route-item" onclick="loadRoute('stats',this)"><span class="method m-get">GET</span><div><div class="route-path">/api/stats</div><div class="route-desc">Live statistics</div></div></div>
+          </div>
+          <div class="api-response">
+            <div class="api-console">
+              <div class="api-console-header"><span class="api-console-title" id="api-console-title">GET /api/inventory</span><button class="send-btn" onclick="sendRequest()">▶ Send</button></div>
+              <div class="api-output" id="api-output"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REACT DEMO -->
+      <div class="view" id="view-react">
+        <div style="margin-bottom:20px"><div style="font-size:20px;font-weight:800;color:var(--white)">⚛️ React.js — Live Component Demo</div><div style="color:var(--muted);font-size:13px;margin-top:4px">useState · useEffect · Props · Conditional rendering — working live below</div></div>
+        <div class="react-demo">
+          <div class="react-code">
+            <div class="rc-header">MedicineCard.jsx — React Component</div>
+            <div class="rc-body"><pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;line-height:1.9;color:#9ab"><span style="color:#7dd3fc">import</span> React, { <span style="color:#f9a8d4">useState</span>, <span style="color:#f9a8d4">useEffect</span> } <span style="color:#7dd3fc">from</span> <span style="color:#fcd34d">'react'</span>;
+
+<span style="color:#7dd3fc">function</span> <span style="color:#86efac">MedicineCard</span>({ medicine }) {
+  <span style="color:#7dd3fc">const</span> [qty, setQty] = <span style="color:#f9a8d4">useState</span>(medicine.stock);
+  <span style="color:#7dd3fc">const</span> isLow = qty &lt; <span style="color:#fcd34d">50</span>;
+  <span style="color:#7dd3fc">const</span> isOut = qty === <span style="color:#fcd34d">0</span>;
+
+  <span style="color:#f9a8d4">useEffect</span>(() => {
+    <span style="color:#7dd3fc">if</span> (isLow)
+      console.<span style="color:#86efac">warn</span>(<span style="color:#fcd34d">`Low stock: ${medicine.name}`</span>);
+  }, [qty]);
+
+  <span style="color:#7dd3fc">return</span> (
+    &lt;<span style="color:#86efac">div</span> className={isOut ? <span style="color:#fcd34d">'card critical'</span>
+                       : isLow ? <span style="color:#fcd34d">'card low'</span>
+                       : <span style="color:#fcd34d">'card ok'</span>}&gt;
+      &lt;<span style="color:#86efac">h3</span>&gt;{medicine.name}&lt;/<span style="color:#86efac">h3</span>&gt;
+      &lt;<span style="color:#86efac">p</span>&gt;Stock: &lt;<span style="color:#86efac">b</span>&gt;{qty}&lt;/<span style="color:#86efac">b</span>&gt;&lt;/<span style="color:#86efac">p</span>&gt;
+      &lt;<span style="color:#86efac">button</span> onClick={() =&gt; setQty(q =&gt; q - 1)}&gt;
+        Dispense
+      &lt;/<span style="color:#86efac">button</span>&gt;
+      &lt;<span style="color:#86efac">button</span> onClick={() =&gt; setQty(q =&gt; q + 50)}&gt;
+        Restock +50
+      &lt;/<span style="color:#86efac">button</span>&gt;
+    &lt;/<span style="color:#86efac">div</span>&gt;
+  );
+}
+
+<span style="color:#7dd3fc">export default</span> MedicineCard;</pre></div>
+          </div>
+          <div class="react-live">
+            <h4>🔴 Live Preview — interact below</h4>
+            <div id="react-cards"></div>
+            <div class="hook-info"><span>useState</span>: qty updates trigger re-render<br/><span>useEffect</span>: warns when stock &lt; 50<br/><span>Props</span>: medicine object passed from parent</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3>➕ Add New Medicine</h3>
+    <div class="form-group"><label>Medicine Name</label><input type="text" id="f-name" placeholder="e.g. Amoxicillin 500mg"/></div>
+    <div class="form-group"><label>Category</label><select id="f-cat"><option>Antibiotic</option><option>Painkiller</option><option>Vitamin</option><option>Cardiac</option><option>Antiviral</option><option>Antifungal</option></select></div>
+    <div class="form-group"><label>Initial Stock</label><input type="number" id="f-stock" placeholder="e.g. 200" min="0"/></div>
+    <div class="form-group"><label>Supplier</label><input type="text" id="f-supplier" placeholder="e.g. PharmaCo Ltd"/></div>
+    <div class="form-group"><label>Expiry Date</label><input type="date" id="f-expiry"/></div>
+    <div class="modal-actions">
+      <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+      <button class="save-btn" onclick="addMedicine()">💊 Add Medicine</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA STORE ───
+let db=[
+  {id:1,name:'Paracetamol 500mg',category:'Painkiller',stock:420,supplier:'HealthPharm',expiry:'2026-08'},
+  {id:2,name:'Amoxicillin 250mg',category:'Antibiotic',stock:35,supplier:'MediCorp',expiry:'2025-12'},
+  {id:3,name:'Ibuprofen 400mg',category:'Painkiller',stock:180,supplier:'PharmaCo',expiry:'2026-03'},
+  {id:4,name:'Azithromycin 500mg',category:'Antibiotic',stock:12,supplier:'BioGen',expiry:'2025-11'},
+  {id:5,name:'Vitamin C 1000mg',category:'Vitamin',stock:500,supplier:'NutriLab',expiry:'2027-01'},
+  {id:6,name:'Metformin 850mg',category:'Cardiac',stock:65,supplier:'DiaCare',expiry:'2026-06'},
+  {id:7,name:'Omeprazole 20mg',category:'Antacid',stock:290,supplier:'GutHealth',expiry:'2026-09'},
+  {id:8,name:'Atorvastatin 10mg',category:'Cardiac',stock:8,supplier:'CardioMed',expiry:'2026-02'},
+  {id:9,name:'Cetirizine 10mg',category:'Antihistamine',stock:155,supplier:'AllerCare',expiry:'2026-07'},
+  {id:10,name:'Vitamin D3 60K',category:'Vitamin',stock:380,supplier:'SunVit',expiry:'2026-11'},
+  {id:11,name:'Ciprofloxacin 500mg',category:'Antibiotic',stock:44,supplier:'MediCorp',expiry:'2025-10'},
+  {id:12,name:'Pantoprazole 40mg',category:'Antacid',stock:0,supplier:'GutHealth',expiry:'2026-04'},
+];
+let nid=13, currentFilter='all', currentRoute='getAll';
+
+function status(s){return s===0?'critical':s<50?'low':'ok'}
+function badge(s){
+  const m={ok:'<span class="badge badge-ok"><span class="badge-dot"></span> In Stock</span>',low:'<span class="badge badge-low"><span class="badge-dot"></span> Low Stock</span>',critical:'<span class="badge badge-critical"><span class="badge-dot"></span> Critical</span>'};
+  return m[s];
+}
+function sbar(st){
+  const p=Math.min(100,Math.round(st/5));
+  const c=st===0?'var(--red)':st<50?'var(--yellow)':'var(--green)';
+  return `<div class="stock-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill" style="width:${p}%;background:${c}"></div></div><span style="font-family:var(--mono);font-size:11px;color:var(--muted)">${st}</span></div>`;
+}
+
+// ─── OVERLAY ───
+function openApp(){document.getElementById('app-overlay').classList.add('open');document.body.style.overflow='hidden';initAll()}
+function closeApp(){document.getElementById('app-overlay').classList.remove('open');document.body.style.overflow=''}
+
+function initAll(){renderDash();renderInventory();renderAnalytics();runSQL();initAPI();renderReact()}
+
+// ─── VIEWS ───
+function switchView(id,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');el.classList.add('active');
+  if(id==='analytics') renderAnalytics();
+  if(id==='sql') runSQL();
+  if(id==='api') initAPI();
+  if(id==='react') renderReact();
+}
+
+// ─── DASHBOARD ───
+function renderDash(){
+  const ok=db.filter(m=>status(m.stock)==='ok').length;
+  const low=db.filter(m=>status(m.stock)==='low').length;
+  const crit=db.filter(m=>status(m.stock)==='critical').length;
+  document.getElementById('kpi-total').textContent=db.length;
+  document.getElementById('kpi-ok').textContent=ok;
+  document.getElementById('kpi-low').textContent=low;
+  document.getElementById('kpi-crit').textContent=crit;
+  document.getElementById('donut-count').textContent=db.length;
+  document.getElementById('db-count').textContent='inventory_db · '+db.length+' rows';
+  // bar chart
+  const cats={};db.forEach(m=>{cats[m.category]=(cats[m.category]||0)+m.stock});
+  const entries=Object.entries(cats).slice(0,6);
+  const mx=Math.max(...entries.map(e=>e[1]));
+  const cols=['#2563eb','#06b6d4','#22d3a5','#fbbf24','#f87171','#a78bfa'];
+  document.getElementById('bar-chart').innerHTML=entries.map(([cat,val],i)=>
+    `<div class="bar-wrap"><div class="bar" style="height:${Math.round((val/mx)*100)}%;background:${cols[i]}"><span class="bar-val">${val}</span></div><div class="bar-lbl">${cat.slice(0,5)}</div></div>`).join('');
+  // activity
+  document.getElementById('activity-feed').innerHTML=[
+    {c:'var(--green)',m:'<strong>Vitamin C 1000mg</strong> restocked to 500 units',t:'2 min ago'},
+    {c:'var(--yellow)',m:'<strong>Amoxicillin 250mg</strong> below threshold',t:'18 min ago'},
+    {c:'var(--red)',m:'<strong>Pantoprazole 40mg</strong> is out of stock',t:'1 hr ago'},
+    {c:'var(--blue)',m:'<strong>Paracetamol 500mg</strong> added — 420 units',t:'3 hr ago'},
+  ].map(a=>`<div class="activity-item"><div class="act-dot" style="background:${a.c}"></div><div><div class="act-text">${a.m}</div><div class="act-time">${a.t}</div></div></div>`).join('');
+  // alerts
+  const crit2=db.filter(m=>status(m.stock)!=='ok');
+  document.getElementById('alerts-feed').innerHTML=(crit2.length?crit2.slice(0,5).map(m=>`<div class="activity-item"><div class="act-dot" style="background:${m.stock===0?'var(--red)':'var(--yellow)'}"></div><div><div class="act-text"><strong>${m.name}</strong></div><div class="act-time">${m.stock===0?'OUT OF STOCK':'Only '+m.stock+' units · '+m.supplier}</div></div></div>`).join('') : '<div style="color:var(--green);font-size:13px;padding:12px 0">✅ All medicines are adequately stocked!</div>');
+}
+
+// ─── INVENTORY ───
+function renderInventory(){
+  const q=(document.getElementById('search-input')||{value:''}).value.toLowerCase();
+  let data=db.filter(m=>{
+    const mq=!q||[m.name,m.category,m.supplier].some(x=>x.toLowerCase().includes(q));
+    const mf=currentFilter==='all'||status(m.stock)===currentFilter;
+    return mq&&mf;
+  });
+  document.getElementById('table-count').textContent=`Showing ${data.length} of ${db.length} medicines`;
+  document.getElementById('inv-tbody').innerHTML=data.map(m=>`<tr>
+    <td><div class="med-name">${m.name}</div></td>
+    <td><span style="font-size:12px;color:var(--muted)">${m.category}</span></td>
+    <td>${sbar(m.stock)}</td>
+    <td>${badge(status(m.stock))}</td>
+    <td style="font-size:12px">${m.supplier}</td>
+    <td style="font-family:var(--mono);font-size:11px;color:var(--muted)">${m.expiry}</td>
+    <td><div class="row-actions"><button class="row-btn rb-edit" onclick="editStock(${m.id})">Edit</button><button class="row-btn rb-del" onclick="delMed(${m.id})">Del</button></div></td>
+  </tr>`).join('');
+}
+function setFilter(f,el){currentFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderInventory()}
+function editStock(id){
+  const m=db.find(x=>x.id===id);if(!m)return;
+  const v=prompt(`Update stock for "${m.name}" (current: ${m.stock})`);
+  if(v!==null&&!isNaN(+v)&&+v>=0){m.stock=+v;renderInventory();renderDash();showToast(`✅ ${m.name} → ${m.stock} units`)}
+}
+function delMed(id){
+  if(!confirm('Remove this medicine?'))return;
+  db=db.filter(x=>x.id!==id);renderInventory();renderDash();showToast('🗑️ Removed from inventory');
+}
+function openModal(){document.getElementById('modal-bg').classList.add('open')}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open')}
+function addMedicine(){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){alert('Enter medicine name');return}
+  const cat=document.getElementById('f-cat').value;
+  const stock=parseInt(document.getElementById('f-stock').value)||0;
+  const supplier=document.getElementById('f-supplier').value.trim()||'Unknown';
+  const expiry=(document.getElementById('f-expiry').value||'2026-12').slice(0,7);
+  db.push({id:nid++,name,category:cat,stock,supplier,expiry});
+  closeModal();renderInventory();renderDash();showToast('💊 '+name+' added!');
+  ['f-name','f-stock','f-supplier','f-expiry'].forEach(i=>document.getElementById(i).value='');
+}
+
+// ─── ANALYTICS ───
+function renderAnalytics(){
+  const stocks=db.map(m=>m.stock);
+  const mean=(stocks.reduce((a,b)=>a+b,0)/stocks.length).toFixed(1);
+  const std=Math.sqrt(stocks.map(v=>Math.pow(v-mean,2)).reduce((a,b)=>a+b,0)/stocks.length).toFixed(1);
+  const mx=Math.max(...stocks),lowC=stocks.filter(s=>s<50).length;
+  const rows=[
+    {label:'Mean Stock',fn:'np.mean()',val:mean,pct:Math.round((mean/mx)*100),c:'var(--blue)'},
+    {label:'Std Deviation',fn:'np.std()',val:std,pct:Math.round((std/mx)*100),c:'var(--cyan)'},
+    {label:'Max Stock',fn:'np.max()',val:mx,pct:100,c:'var(--green)'},
+    {label:'Low Stock Count',fn:'lambda x: x<50',val:lowC,pct:Math.round((lowC/db.length)*100),c:'var(--yellow)'},
+  ];
+  document.getElementById('numpy-stats').innerHTML=rows.map(r=>`<div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--muted)">${r.label}</span><span style="font-family:var(--mono);color:var(--sky)">${r.fn} → ${r.val}</span></div><div style="height:5px;background:var(--border);border-radius:3px"><div style="width:${r.pct}%;height:100%;background:${r.c};border-radius:3px;transition:width .6s"></div></div></div>`).join('');
+  // pandas table
+  const cats={};
+  db.forEach(m=>{if(!cats[m.category])cats[m.category]={s:0,c:0,arr:[]};cats[m.category].s+=m.stock;cats[m.category].c++;cats[m.category].arr.push(m.stock)});
+  const rows2=Object.entries(cats).sort((a,b)=>b[1].s-a[1].s).slice(0,5);
+  document.getElementById('pandas-table').innerHTML=
+    `<div style="color:var(--muted);margin-bottom:8px">df.groupby('category')['stock'].agg(['sum','mean','count'])</div>`+
+    `<table style="border-collapse:collapse;width:100%"><tr style="color:var(--sky);border-bottom:1px solid var(--border)">${['category','sum','mean','count'].map(c=>`<td style="padding:4px 10px">${c}</td>`).join('')}</tr>`+
+    rows2.map(([cat,d])=>`<tr style="color:var(--muted)"><td style="padding:4px 10px">${cat}</td><td style="padding:4px 10px;color:var(--white)">${d.s}</td><td style="padding:4px 10px">${(d.s/d.c).toFixed(1)}</td><td style="padding:4px 10px">${d.c}</td></tr>`).join('')+
+    `</table>`;
+}
+
+// ─── SQL ───
+const SQL_Q={
+  low:`SELECT name, category, stock, supplier\nFROM   inventory\nWHERE  stock < 50\nORDER  BY stock ASC;`,
+  category:`SELECT   category,\n         SUM(stock)  AS total_stock,\n         COUNT(*)    AS num_medicines,\n         ROUND(AVG(stock),1) AS avg_stock\nFROM     inventory\nGROUP BY category\nORDER BY total_stock DESC;`,
+  expiry:`SELECT name, stock, expiry, supplier\nFROM   inventory\nWHERE  expiry <= '2025-12'\nORDER  BY expiry ASC;`,
+  all:`SELECT id, name, category, stock, supplier, expiry\nFROM   inventory\nORDER  BY name ASC;`
+};
+function loadQuery(k){document.getElementById('sql-input').value=SQL_Q[k];runSQL()}
+function runSQL(){
+  const q=document.getElementById('sql-input').value.toLowerCase();
+  let rows=[],cols=[];
+  if(q.includes('group by')){
+    const cats={};
+    db.forEach(m=>{if(!cats[m.category])cats[m.category]={s:0,c:0};cats[m.category].s+=m.stock;cats[m.category].c++});
+    cols=['category','total_stock','num_medicines','avg_stock'];
+    rows=Object.entries(cats).map(([cat,d])=>({category:cat,total_stock:d.s,num_medicines:d.c,avg_stock:(d.s/d.c).toFixed(1)})).sort((a,b)=>b.total_stock-a.total_stock);
+  } else if(q.includes('stock < 50')){
+    cols=['name','category','stock','supplier'];
+    rows=db.filter(m=>m.stock<50).sort((a,b)=>a.stock-b.stock).map(m=>({name:m.name,category:m.category,stock:m.stock,supplier:m.supplier}));
+  } else if(q.includes('expiry')){
+    cols=['name','stock','expiry','supplier'];
+    rows=db.filter(m=>m.expiry<='2025-12').sort((a,b)=>a.expiry.localeCompare(b.expiry)).map(m=>({name:m.name,stock:m.stock,expiry:m.expiry,supplier:m.supplier}));
+  } else {
+    cols=['id','name','category','stock','supplier','expiry'];
+    rows=db.slice(0,8).map(m=>({id:m.id,name:m.name,category:m.category,stock:m.stock,supplier:m.supplier,expiry:m.expiry}));
+  }
+  document.getElementById('sql-rows').textContent=rows.length+' rows returned';
+  document.getElementById('sql-result-table').innerHTML=
+    `<tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>`+
+    rows.map(r=>`<tr>${cols.map(c=>`<td>${r[c]??''}</td>`).join('')}</tr>`).join('');
+}
+
+// ─── API ───
+const API_R={
+  getAll:()=>`<span class="s">// GET /api/inventory — Express.js</span>\n<span class="k">app</span>.<span class="n">get</span>(<span class="v">'/api/inventory'</span>, <span class="k">async</span>(req,res) => {\n  <span class="k">const</span> rows = <span class="k">await</span> db.query(<span class="v">'SELECT * FROM inventory'</span>);\n  res.json({ success:<span class="v">true</span>, count:rows.length, data:rows });\n});\n\n<span class="s">// Response:</span>\n{\n  <span class="k">"success"</span>: <span class="v">true</span>,\n  <span class="k">"count"</span>: <span class="n">${db.length}</span>,\n  <span class="k">"data"</span>: [\n    { <span class="k">"id"</span>:<span class="n">1</span>, <span class="k">"name"</span>:<span class="v">"${db[0]?.name}"</span>, <span class="k">"stock"</span>:<span class="n">${db[0]?.stock}</span> },\n    { <span class="k">"id"</span>:<span class="n">2</span>, <span class="k">"name"</span>:<span class="v">"${db[1]?.name}"</span>, <span class="k">"stock"</span>:<span class="n">${db[1]?.stock}</span> },\n    <span class="s">// ... ${db.length} total records</span>\n  ]\n}`,
+  getOne:()=>`<span class="s">// GET /api/inventory/:id</span>\n<span class="k">app</span>.<span class="n">get</span>(<span class="v">'/api/inventory/:id'</span>, <span class="k">async</span>(req,res) => {\n  <span class="k">const</span> row = <span class="k">await</span> db.query(<span class="v">'SELECT * FROM inventory WHERE id=?'</span>,[req.params.id]);\n  <span class="k">if</span>(!row) <span class="k">return</span> res.status(<span class="n">404</span>).json({error:<span class="v">'Not found'</span>});\n  res.json(row);\n});\n\n<span class="s">// Response for id=1:</span>\n{\n  <span class="k">"id"</span>:<span class="n">1</span>,\n  <span class="k">"name"</span>:<span class="v">"${db[0]?.name}"</span>,\n  <span class="k">"category"</span>:<span class="v">"${db[0]?.category}"</span>,\n  <span class="k">"stock"</span>:<span class="n">${db[0]?.stock}</span>,\n  <span class="k">"supplier"</span>:<span class="v">"${db[0]?.supplier}"</span>\n}`,
+  post:()=>`<span class="s">// POST /api/inventory</span>\n<span class="k">app</span>.<span class="n">post</span>(<span class="v">'/api/inventory'</span>, <span class="k">async</span>(req,res) => {\n  <span class="k">const</span> {name,category,stock,supplier} = req.body;\n  <span class="k">const</span> result = <span class="k">await</span> db.query(<span class="v">'INSERT INTO inventory SET ?'</span>,req.body);\n  res.status(<span class="n">201</span>).json({id:result.insertId, ...req.body});\n});\n\n<span class="s">// Request body:</span>\n{ <span class="k">"name"</span>:<span class="v">"Vitamin B12"</span>, <span class="k">"category"</span>:<span class="v">"Vitamin"</span>, <span class="k">"stock"</span>:<span class="n">150</span> }\n\n<span class="s">// Response 201 Created:</span>\n{ <span class="k">"id"</span>:<span class="n">${nid}</span>, <span class="k">"name"</span>:<span class="v">"Vitamin B12"</span>, <span class="k">"stock"</span>:<span class="n">150</span> }`,
+  put:()=>`<span class="s">// PUT /api/inventory/:id</span>\n<span class="k">app</span>.<span class="n">put</span>(<span class="v">'/api/inventory/:id'</span>, <span class="k">async</span>(req,res) => {\n  <span class="k">const</span> {stock} = req.body;\n  <span class="k">await</span> db.query(<span class="v">'UPDATE inventory SET stock=?, updated_at=NOW() WHERE id=?'</span>,[stock,req.params.id]);\n  res.json({message:<span class="v">'Updated'</span>, newStock:stock});\n});\n\n<span class="s">// Response 200 OK:</span>\n{ <span class="k">"message"</span>:<span class="v">"Updated"</span>, <span class="k">"newStock"</span>:<span class="n">250</span> }`,
+  delete:()=>`<span class="s">// DELETE /api/inventory/:id</span>\n<span class="k">app</span>.<span class="n">delete</span>(<span class="v">'/api/inventory/:id'</span>, <span class="k">async</span>(req,res) => {\n  <span class="k">await</span> db.query(<span class="v">'DELETE FROM inventory WHERE id=?'</span>,[req.params.id]);\n  res.json({message:<span class="v">'Removed'</span>, id:req.params.id});\n});\n\n<span class="s">// Response 200 OK:</span>\n{ <span class="k">"message"</span>:<span class="v">"Removed"</span>, <span class="k">"id"</span>:<span class="v">"5"</span> }`,
+  stats:()=>{const ss=db.map(m=>m.stock);const mn=(ss.reduce((a,b)=>a+b,0)/ss.length).toFixed(1);return`<span class="s">// GET /api/stats</span>\n<span class="k">app</span>.<span class="n">get</span>(<span class="v">'/api/stats'</span>,(req,res) => {\n  res.json({\n    <span class="k">"total"</span>:<span class="n">${db.length}</span>,\n    <span class="k">"mean_stock"</span>:<span class="n">${mn}</span>,   <span class="s">// np.mean()</span>\n    <span class="k">"low_stock"</span>:<span class="n">${ss.filter(s=>s<50).length}</span>,   <span class="s">// lambda x: x &lt; 50</span>\n    <span class="k">"out_of_stock"</span>:<span class="n">${ss.filter(s=>s===0).length}</span>,\n    <span class="k">"generated_at"</span>:<span class="v">"${new Date().toISOString().slice(0,19)}"</span>\n  });\n});`}
+};
+function initAPI(){loadRoute('getAll',document.querySelector('.route-item'))}
+function loadRoute(key,el){
+  currentRoute=key;
+  document.querySelectorAll('.route-item').forEach(r=>r.classList.remove('active'));
+  el.classList.add('active');
+  const labels={getAll:'GET /api/inventory',getOne:'GET /api/inventory/1',post:'POST /api/inventory',put:'PUT /api/inventory/2',delete:'DELETE /api/inventory/5',stats:'GET /api/stats'};
+  document.getElementById('api-console-title').textContent=labels[key];
+  document.getElementById('api-output').innerHTML=API_R[key]();
+}
+function sendRequest(){
+  const o=document.getElementById('api-output');
+  o.style.opacity='.3';
+  setTimeout(()=>{o.innerHTML=API_R[currentRoute]();o.style.opacity='1';showToast('⚡ 200 OK · Response received')},500);
+}
+
+// ─── REACT DEMO ───
+const reactState={};
+function renderReact(){
+  const meds=db.slice(0,3);
+  meds.forEach(m=>{if(reactState[m.id]===undefined) reactState[m.id]=m.stock});
+  const cards=document.getElementById('react-cards');
+  cards.innerHTML=meds.map(m=>{
+    const q=reactState[m.id];
+    const isLow=q<50,isOut=q===0;
+    const bc=isOut?'var(--red)':isLow?'var(--yellow)':'var(--green)';
+    const bs=isOut?'rgba(248,113,113,.12)':isLow?'rgba(251,191,36,.1)':'rgba(34,211,165,.07)';
+    return `<div class="med-card-demo" style="border-color:${bc};background:${bs}">
+      <div class="mcd-name">${m.name}</div>
+      <div class="mcd-row">
+        <span class="mcd-stock" style="color:${bc}">Stock: ${q}</span>
+        ${badge(isOut?'critical':isLow?'low':'ok')}
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="dispense-btn" onclick="reactDispense(${m.id})" ${q===0?'disabled style="opacity:.4;cursor:not-allowed"':''}>Dispense −1</button>
+        <button class="restock-btn" onclick="reactRestock(${m.id})">Restock +50</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function reactDispense(id){if(reactState[id]>0){reactState[id]--;renderReact();const m=db.find(x=>x.id===id);if(m&&reactState[id]<50) showToast(`⚠️ useEffect triggered: ${m.name} is low`)}}
+function reactRestock(id){reactState[id]+=50;renderReact();showToast('📦 useState updated → re-render triggered')}
+
+// ─── TOAST ───
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+
+// ─── PORTFOLIO ───
+const nb=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',window.scrollY>40));
+const revs=document.querySelectorAll('.reveal');
+const ro=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);ro.unobserve(e.target)}})},{threshold:.12});
+revs.forEach(el=>ro.observe(el));
+const ss2=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let c='';ss2.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});nls.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+c?'var(--sky)':''})});
+</script>
+</body>
+</html>
